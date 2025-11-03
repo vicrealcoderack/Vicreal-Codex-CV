@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="contact.css">
+  <title>Contact Form</title>
+</head>
+
+<body>
+  <div class="carrier">
+    <h1 class="small-screen-navbar" style=" padding-left: 1rem;"><a href="small-screen-navbar.html"><img
+          src="icon-hamburger.svg"></a></h1>
+    <header>
+      <div class="container container-flex">
+        <div class="site-title">
+          <div class="xyz-carrier">
+            <h2 class="xyz">XYZ</h2>
+          </div>
+          <h1 class="start">Living The Simple Life With Coding</h1>
+          <p class="start-2">I know it’s a way to <strong style="color: hsl(332, 51%, 32%);">earn</strong> money without
+            stress</p>
+          <p class="subtitle">WEBSITE DEVELOPMENT.</p>
+        </div>
+
+        <nav>
+          <ul>
+            <li><a href="index.html" class="current-page">Home</a></li>
+            <li><a href="about me.html" class="aboutme">About me</a></li>
+            <li><a href="contact.html" class="contact">Contact</a></li>
+            <li><a href="Coding-note.docx" class="notes">View Notes</a></li>
+            <a href="https://github.com/vicrealcoderack" target="_blank"
+              style="color: blue; text-decoration: underline;" class="others">
+              View Other Works
+            </a>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <h2 style="color: aquamarine; text-align: center;">LOGIN FORM</h2>
+
+    <div class="myform">
+      <form onsubmit="sendToWhatsApp(event)">
+        <input type="text" id="firstname" placeholder="Enter your First Name" required>
+        <input type="text" id="lastname" placeholder="Enter your Second Name" required>
+        <input type="text" id="thirdname" placeholder="Enter your Third Name" required>
+        <input type="number" id="number" placeholder="Enter your Phone Number" required>
+        <input type="email" id="gmail" placeholder="Enter your Gmail" required>
+        <input type="text" id="profession" placeholder="Profession" required>
+        <input type="text" id="address" placeholder="Enter your Address" required>
+        <input type="text" id="dob" placeholder="Enter your Date of Birth" required>
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    <hr>
+    <h2 style="color: deeppink;">Contact For:</h2>
+    <ol>
+      <li>Comment on the website</li>
+      <li>For Donations</li>
+      <li>Give me a job</li>
+      <li>Have a project you want us to work together on</li>
+    </ol>
+  </div>
+
+  <script>
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+
+      // Collect the data
+      let firstname = document.getElementById("firstname").value;
+      let lastname = document.getElementById("lastname").value;
+      let thirdname = document.getElementById("thirdname").value;
+      let number = document.getElementById("number").value;
+      let gmail = document.getElementById("gmail").value;
+      let profession = document.getElementById("profession").value;
+      let address = document.getElementById("address").value;
+      let dob = document.getElementById("dob").value;
+
+      // Build the message
+      let message = `Hello! 👋 I got your contact through the CV you posted online — and this are my general information.%0 I will tell you what i will like you to do for me as a Web Developer that you are...%0A%0AHere is my info:%0A` +
+        `First Name: ${firstname}%0A` +
+        `Last Name: ${lastname}%0A` +
+        `Third Name: ${thirdname}%0A` +
+        `Phone: ${number}%0A` +
+        `Gmail: ${gmail}%0A` +
+        `Profession: ${profession}%0A` +
+        `Address: ${address}%0A` +
+        `Date of Birth: ${dob}`;
+
+      // Your WhatsApp number (Nigeria = +234)
+      let phoneNumber = "2347068028642";
+
+      // Create WhatsApp link
+      let url = `https://wa.me/${phoneNumber}?text=${message}`;
+
+      // Open WhatsApp in new tab
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+
+</html>
